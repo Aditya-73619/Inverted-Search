@@ -71,7 +71,7 @@ STATUS create_database(filename_t* f_head, mainnode_t* arr[])
             // Calculating the index for Hash table
             int index = getindex(word[0]);
 
-            /* LL is empty */
+            /* Hashtable is empty */
             if(arr[index] == NULL){
                 mainnode_t* new_main = NULL;
                 subnode_t* new_sub = NULL;
@@ -92,7 +92,7 @@ STATUS create_database(filename_t* f_head, mainnode_t* arr[])
                 arr[index] = new_main;
             }
 
-            // LL is not empty 
+            // Hashtable is not empty 
             else
             {
                 mainnode_t* m_temp = arr[index];
