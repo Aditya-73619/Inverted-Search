@@ -291,7 +291,7 @@ STATUS save_database(mainnode_t* arr[])
         return e_failure;
     }
 
-    // open the file in read mode
+    // open the file in write mode
     FILE* fptr = fopen(db_filename, "w");
 
     if(fptr == NULL){
@@ -364,7 +364,7 @@ STATUS update_database(filename_t** f_head, mainnode_t* arr[])
 
     fseek(fptr,-1,SEEK_CUR);
 
-    // Check First character
+    // Check First character is '#'
     char ch;
     fscanf(fptr, "%c", &ch);
 
@@ -374,7 +374,7 @@ STATUS update_database(filename_t** f_head, mainnode_t* arr[])
         return e_failure;
     }
 
-    // Check last character
+    // Check last character is '#'
     fseek(fptr,-2,SEEK_END);
     fscanf(fptr,"%c", &ch);
 
